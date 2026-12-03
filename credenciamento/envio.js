@@ -411,10 +411,20 @@
         limpar(app);
         app.setAttribute('aria-busy', 'false');
         var numero = String((estado.formulario && estado.formulario.edicao) || '').replace(/\D/g, '');
-        app.appendChild(el('div', { classe: 'sucesso' }, [
-          el('h2', { id: 'titulo-encerrado', tabindex: '-1', texto: 'O credenciamento da ' + (numero ? numero + 'ª ' : '') + 'edição foi encerrado.' }),
+        // A página é de uma edição (data-edicao no #app); o servidor pode ainda estar na
+        // anterior (antes da virada). Aí o certo é "ainda não abriu", nunca "8ª encerrado".
+        var daPagina = String(app.getAttribute('data-edicao') || '').replace(/\D/g, '');
+        var antesDaAbertura = Boolean(numero && daPagina && Number(numero) < Number(daPagina));
+        var titulo = antesDaAbertura
+          ? 'O credenciamento da ' + daPagina + 'ª edição ainda não abriu.'
+          : 'O credenciamento da ' + (numero ? numero + 'ª ' : '') + 'edição foi encerrado.';
+        var filhos = [el('h2', { id: 'titulo-encerrado', tabindex: '-1', texto: titulo })];
+        if (antesDaAbertura) {
+          filhos.push(el('p', { texto: 'Assim que sua inscrição for confirmada, o link do credenciamento chega no seu e-mail.' }));
+        }
+        app.appendChild(el('div', { classe: 'sucesso' }, filhos.concat([
           el('p', {}, ['Dúvidas? Fale com o suporte: ', el('a', { classe: 'link-toque', href: 'https://www.rodrigorosar.com.br/suporte', target: '_blank', rel: 'noopener noreferrer', texto: 'rodrigorosar.com.br/suporte' })]),
-        ]));
+        ])));
         document.getElementById('titulo-encerrado').focus(); // M-3: tanto ao carregar já encerrado quanto após 410 no envio
       }
 

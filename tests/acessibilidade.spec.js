@@ -70,6 +70,15 @@ test('credenciamento encerrado ao abrir a página', async ({ page }) => {
   await semViolacoesGraves(page);
 });
 
+test('servidor ainda na edição anterior: "ainda não abriu", nunca "8ª encerrado"', async ({ page }) => {
+  await prepararRotas(page, { formularioResposta: { ...formulario, edicao: 'ed8', aberto: false } });
+  await page.goto(URL_TESTE);
+  await expect(page.getByRole('heading', { name: 'O credenciamento da 9ª edição ainda não abriu.' })).toBeVisible();
+  await expect(page.getByText(/8ª/)).toHaveCount(0);
+  await expect(page.getByText(/link do credenciamento chega no seu e-mail/)).toBeVisible();
+  await semViolacoesGraves(page);
+});
+
 test('credenciamento encerrado depois de um 410 no envio', async ({ page }) => {
   await prepararRotas(page, { respostasEnvio: [{ status: 410, json: { ok: false, erro: 'O credenciamento desta edição foi encerrado.' } }] });
   await page.goto(URL_TESTE);
