@@ -206,7 +206,7 @@ test('navegador sem suporte ao Turnstile: envia sem token na hora', async ({ pag
 // Ajustes finais, item 1: com a espera de até 120 s, nada pode mudar o que vai
 // no corpo — campos e "Começar do zero" ficam travados (inert) durante o
 // envio; só o widget do Turnstile segue clicável.
-const lerRascunho = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('wpdp-credenciamento-ed8-rascunho') ?? 'null'));
+const lerRascunho = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('wpdp-credenciamento-ed9-rascunho') ?? 'null'));
 const dentroDeInert = (locator) => locator.evaluate((el) => !!el.closest('[inert]'));
 
 test('durante a espera do anti-robô, campos e "Começar do zero" ficam travados; o widget segue clicável', async ({ page }) => {
@@ -338,7 +338,7 @@ test('o token do Turnstile nunca vai para o rascunho nem para o dataLayer', asyn
   await expect.poll(() => renders(page)).toBe(1);
   await page.locator('[data-pergunta="motivacao"]').getByRole('textbox').fill('Outra motivação'); // grava o rascunho com o token já em memória
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed8-rascunho') || ''))
+    .poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed9-rascunho') || ''))
     .toContain('Outra motivação');
   await confirmar(page);
   await expect(page.getByText('Instabilidade momentânea.')).toBeVisible();

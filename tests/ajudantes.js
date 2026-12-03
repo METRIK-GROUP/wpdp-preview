@@ -2,7 +2,7 @@
 // Rotas simuladas do dashboard + preenchimento a partir do exemplo oficial.
 import { readFileSync } from 'node:fs';
 
-export const formulario = JSON.parse(readFileSync(new URL('./fixtures/formulario-ed8.json', import.meta.url), 'utf8'));
+export const formulario = JSON.parse(readFileSync(new URL('./fixtures/formulario-ed9.json', import.meta.url), 'utf8'));
 export const exemplo = JSON.parse(readFileSync(new URL('./fixtures/contrato-exemplo.json', import.meta.url), 'utf8'));
 
 /** Mesma origem da página: o servidor simulado responde em localhost:4173 (sem CORS no teste). */
@@ -15,7 +15,7 @@ export const URL_TESTE = '/credenciamento/?api=http://localhost:4173&utm_source=
  */
 export const campoEmail = (page) => page.getByRole('textbox', { name: 'E-mail', exact: true });
 
-export const CHAVE_RASCUNHO = 'wpdp-credenciamento-ed8-rascunho';
+export const CHAVE_RASCUNHO = 'wpdp-credenciamento-ed9-rascunho';
 export const lerRascunho = (page) => page.evaluate((chave) => JSON.parse(localStorage.getItem(chave) ?? 'null'), CHAVE_RASCUNHO);
 
 /**
@@ -39,7 +39,7 @@ export async function avancarRelogio(page, totalMs, passoMs = 1000) {
 export const SUCESSO = {
   ok: true,
   primeiroNome: 'Ana',
-  centralUrl: 'https://centraldelinks.rodrigorosar.com.br/ed8/#acesso=abc_DEF-123',
+  centralUrl: 'https://centraldelinks.rodrigorosar.com.br/ed9/#acesso=abc_DEF-123',
   emailEnviado: true,
 };
 

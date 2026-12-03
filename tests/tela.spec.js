@@ -167,7 +167,7 @@ test.describe('rascunho e preenchimento pelo link', () => {
     await page.getByLabel('Nome completo').fill('Ana Souza');
     // M-7: espera o rascunho realmente ser gravado (poll no localStorage),
     // em vez de um tempo fixo arbitrário.
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed8-rascunho'))).not.toBeNull();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed9-rascunho'))).not.toBeNull();
     await page.reload();
     await expect(page.getByText('Continuamos de onde você parou.')).toBeVisible();
     await expect(page.getByLabel('Nome completo')).toHaveValue('Ana Souza');
@@ -180,7 +180,7 @@ test.describe('rascunho e preenchimento pelo link', () => {
     await prepararRotas(page);
     await page.goto(URL_TESTE);
     await page.getByLabel('Nome completo').fill('Ana Souza');
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed8-rascunho'))).not.toBeNull();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed9-rascunho'))).not.toBeNull();
     await page.reload();
     await expect(page.getByText('Continuamos de onde você parou.')).toBeVisible();
     page.once('dialog', (d) => d.dismiss());
@@ -194,7 +194,7 @@ test.describe('rascunho e preenchimento pelo link', () => {
     await prepararRotas(page);
     await page.goto(URL_TESTE);
     await page.getByLabel('Nome completo').fill('Ana Souza');
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed8-rascunho'))).not.toBeNull();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed9-rascunho'))).not.toBeNull();
     await page.getByLabel('WhatsApp com DDD').fill('(11) 91234-5678');
     await page.goto('about:blank'); // sai na hora, bem antes dos 300 ms do rascunho
     await page.goto(URL_TESTE);
@@ -210,14 +210,14 @@ test.describe('rascunho e preenchimento pelo link', () => {
     const gravado = await page.evaluate(() => {
       Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
       document.dispatchEvent(new Event('visibilitychange'));
-      return JSON.parse(localStorage.getItem('wpdp-credenciamento-ed8-rascunho') ?? 'null');
+      return JSON.parse(localStorage.getItem('wpdp-credenciamento-ed9-rascunho') ?? 'null');
     });
     expect(gravado && gravado.dados.whatsapp).toBe('(11) 91234-5678');
   });
 
   test('rascunho de versão antiga do formulário é descartado', async ({ page }) => {
     await page.addInitScript(() => {
-      localStorage.setItem('wpdp-credenciamento-ed8-rascunho', JSON.stringify({ edicao: 'ed8', versao: 'ed8-v0', etapa: 3, dados: { email: 'velho@exemplo.com.br' } }));
+      localStorage.setItem('wpdp-credenciamento-ed9-rascunho', JSON.stringify({ edicao: 'ed9', versao: 'ed9-v0', etapa: 3, dados: { email: 'velho@exemplo.com.br' } }));
     });
     await prepararRotas(page);
     await page.goto(URL_TESTE);
@@ -276,7 +276,7 @@ test.describe('rascunho e preenchimento pelo link', () => {
   test('hash com e-mail/nome some mesmo com o credenciamento encerrado', async ({ page }) => {
     await prepararRotas(page, { formularioResposta: { ...formulario, aberto: false } });
     await page.goto(URL_TESTE + '#email=ana.souza%40exemplo.com.br&nome=Ana%20Souza');
-    await expect(page.getByRole('heading', { name: 'O credenciamento da 8ª edição foi encerrado.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'O credenciamento da 9ª edição foi encerrado.' })).toBeVisible();
     expect(new URL(page.url()).hash).toBe('');
   });
 
@@ -293,8 +293,8 @@ test.describe('rascunho e preenchimento pelo link', () => {
   test('rascunho com etapa não inteira (corrompida) não quebra a página', async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem(
-        'wpdp-credenciamento-ed8-rascunho',
-        JSON.stringify({ edicao: 'ed8', versao: 'ed8-v1', etapa: 2.5, dados: { email: 'ana@exemplo.com.br' } }),
+        'wpdp-credenciamento-ed9-rascunho',
+        JSON.stringify({ edicao: 'ed9', versao: 'ed9-v1', etapa: 2.5, dados: { email: 'ana@exemplo.com.br' } }),
       );
     });
     await prepararRotas(page);
@@ -330,7 +330,7 @@ test.describe('alvos de toque (44px)', () => {
     await prepararRotas(page);
     await page.goto(URL_TESTE);
     await page.getByLabel('Nome completo').fill('Ana Souza');
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed8-rascunho'))).not.toBeNull();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed9-rascunho'))).not.toBeNull();
     await page.reload();
     const comecar = page.getByRole('button', { name: 'Começar do zero' });
     await expect(comecar).toBeVisible();

@@ -42,10 +42,10 @@ test('sucesso: link pessoal, grupo, e-mail enviado e rascunho apagado', async ({
   await preencherTudo(page, exemplo);
   await confirmar(page);
   // M-1: o href leva à Central SEM o código do crachá (ver teste abaixo)
-  await expect(page.getByRole('link', { name: 'Acessar a Central do Workshop' })).toHaveAttribute('href', 'https://centraldelinks.rodrigorosar.com.br/ed8/');
+  await expect(page.getByRole('link', { name: 'Acessar a Central do Workshop' })).toHaveAttribute('href', 'https://centraldelinks.rodrigorosar.com.br/ed9/');
   await expect(page.getByRole('link', { name: 'Entrar no grupo dos participantes' })).toHaveAttribute('target', '_blank');
   await expect(page.getByText('Também enviamos esse link para')).toContainText('ana.souza@exemplo.com.br');
-  expect(await page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed8-rascunho'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed9-rascunho'))).toBeNull();
 });
 
 test('sucesso sem e-mail enviado: oferece "Copiar meu link"', async ({ page }) => {
@@ -75,7 +75,7 @@ test('código do crachá nunca fica em href; o clique em "Acessar a Central" lev
   await preencherTudo(page, exemplo);
   await confirmar(page);
   const central = page.getByRole('link', { name: 'Acessar a Central do Workshop' });
-  await expect(central).toHaveAttribute('href', 'https://centraldelinks.rodrigorosar.com.br/ed8/');
+  await expect(central).toHaveAttribute('href', 'https://centraldelinks.rodrigorosar.com.br/ed9/');
   await semCodigoNaPagina(page);
   await central.click();
   await expect(page).toHaveURL(SUCESSO.centralUrl);
@@ -242,7 +242,7 @@ test('texto do servidor com marcação HTML aparece como texto, nunca como HTML'
 test('409: busca o formulário atualizado sem recarregar e mantém o que ainda é válido', async ({ page }) => {
   const v2 = {
     ...formulario,
-    versao: 'ed8-v2',
+    versao: 'ed9-v2',
     etapas: formulario.etapas.map((e, i) =>
       i === 0 ? { ...e, perguntas: e.perguntas.map((p) => (p.id === 'genero' ? { ...p, opcoes: ['Não-binário', 'Masculino'] } : p)) } : e,
     ),
@@ -264,8 +264,8 @@ test('409: busca o formulário atualizado sem recarregar e mantém o que ainda �
   await expect(page.locator('#erro-respostas-genero')).toHaveText('Escolha uma opção.');
   await expect(campoEmail(page)).toHaveValue(exemplo.email);
   await expect(page.getByLabel('Nome completo')).toHaveValue(exemplo.nome);
-  const rascunho = JSON.parse((await page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed8-rascunho'))) ?? '{}');
-  expect(rascunho.versao).toBe('ed8-v2');
+  const rascunho = JSON.parse((await page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed9-rascunho'))) ?? '{}');
+  expect(rascunho.versao).toBe('ed9-v2');
   expect(rascunho.dados.email).toBe(exemplo.email);
 });
 
@@ -315,7 +315,7 @@ test('409: se a busca do formulário atualizado falhar, cai no aviso de recarreg
   await expect(page.getByText('O formulário foi atualizado. Recarregue a página — suas respostas ficam salvas.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Recarregar a página' })).toBeVisible();
   await expect(page.locator('#aviso-envio')).toBeFocused();
-  const rascunho = JSON.parse((await page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed8-rascunho'))) ?? '{}');
+  const rascunho = JSON.parse((await page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed9-rascunho'))) ?? '{}');
   expect(rascunho.dados.email).toBe('ana.souza@exemplo.com.br');
 });
 
@@ -327,19 +327,19 @@ test('409: se a busca do formulário atualizado falhar, cai no aviso de recarreg
 // marcador, continua descartado (Review Focus #3, em tela.spec.js).
 // O-1: ao mesclar outra versão, a autorização volta desmarcada.
 // N-2: rascunho migrado abre na primeira etapa com erro, se vier antes da salva.
-const CHAVE_RASCUNHO = 'wpdp-credenciamento-ed8-rascunho';
+const CHAVE_RASCUNHO = 'wpdp-credenciamento-ed9-rascunho';
 const lerRascunho = (page) => page.evaluate((chave) => JSON.parse(localStorage.getItem(chave) ?? 'null'), CHAVE_RASCUNHO);
 const trocarOpcoes = (etapa, id, opcoes) => ({
   ...formulario,
-  versao: 'ed8-v2',
+  versao: 'ed9-v2',
   etapas: formulario.etapas.map((e, i) =>
     i === etapa - 1 ? { ...e, perguntas: e.perguntas.map((p) => (p.id === id ? { ...p, opcoes } : p)) } : e,
   ),
 });
-const V2 = { ...formulario, versao: 'ed8-v2' }; // só a versão muda
+const V2 = { ...formulario, versao: 'ed9-v2' }; // só a versão muda
 const V2_GENERO = trocarOpcoes(1, 'genero', ['Não-binário', 'Masculino']); // "Feminino" some
 const V2_IDADE = trocarOpcoes(2, 'idade', ['Até 30 anos', 'Mais de 30 anos']); // "26 a 35 anos" some
-const ED9 = { ...formulario, edicao: 'ed9', versao: 'ed9-v1' };
+const ED10 = { ...formulario, edicao: 'ed10', versao: 'ed10-v1' };
 const ERRO_409 = { status: 409, json: { ok: false, erro: 'O formulário foi atualizado. Recarregue a página — suas respostas ficam salvas.' } };
 const autorizacao = (page) => page.getByLabel(/Autorizo o Instituto METRIK/);
 
@@ -364,7 +364,7 @@ test('409 → busca atualizada falha → "Recarregar a página" com o servidor j
   await preencherTudo(page, exemplo);
   await confirmar(page);
   await expect(page.getByRole('button', { name: 'Recarregar a página' })).toBeVisible();
-  expect(await lerRascunho(page)).toMatchObject({ edicao: 'ed8', versao: 'ed8-v1', migrar: 'ed8' });
+  expect(await lerRascunho(page)).toMatchObject({ edicao: 'ed9', versao: 'ed9-v1', migrar: 'ed9' });
   await recarregarPeloBotao(page);
   await expect(page.getByText('Continuamos de onde você parou.')).toBeVisible();
   await expect(page.getByText('Etapa 1 de 3')).toBeVisible(); // N-2: "genero" ficou sem resposta válida na v2
@@ -373,7 +373,7 @@ test('409 → busca atualizada falha → "Recarregar a página" com o servidor j
   await expect(page.locator('[data-pergunta="acesso_evento"]').getByRole('radio', { name: exemplo.respostas.acesso_evento.opcao, exact: true })).toBeChecked();
   await expect(page.locator('[data-pergunta="genero"] input:checked')).toHaveCount(0); // "Feminino" não existe na v2
   const rascunho = await lerRascunho(page);
-  expect(rascunho).toMatchObject({ edicao: 'ed8', versao: 'ed8-v2', migrar: 'ed8' }); // regravado na versão nova; marcador fica
+  expect(rascunho).toMatchObject({ edicao: 'ed9', versao: 'ed9-v2', migrar: 'ed9' }); // regravado na versão nova; marcador fica
   expect(rascunho.dados.respostas.motivacao).toBe(exemplo.respostas.motivacao);
 });
 
@@ -384,12 +384,12 @@ test('409 recuperado para a v2 e a recarga ainda recebe a v1 (cache da CDN): nad
   await preencherTudo(page, exemplo);
   await confirmar(page);
   await expect(page.getByText('O formulário foi atualizado. Confira as respostas e envie de novo.')).toBeVisible();
-  expect(await lerRascunho(page)).toMatchObject({ versao: 'ed8-v2', migrar: 'ed8' });
+  expect(await lerRascunho(page)).toMatchObject({ versao: 'ed9-v2', migrar: 'ed9' });
   await page.reload();
   await expect(page.getByText('Continuamos de onde você parou.')).toBeVisible();
   await expect(motivacao(page)).toHaveValue(exemplo.respostas.motivacao);
   const rascunho = await lerRascunho(page);
-  expect(rascunho).toMatchObject({ versao: 'ed8-v1', migrar: 'ed8' });
+  expect(rascunho).toMatchObject({ versao: 'ed9-v1', migrar: 'ed9' });
   expect(rascunho.dados.email).toBe(exemplo.email);
   expect(rascunho.dados.respostas.genero).toEqual({ valor: 'Feminino', outro: '' });
 });
@@ -409,7 +409,7 @@ test('409 recuperado para a v2, recarga na v1 e de novo na v2: as respostas cont
   await expect(page.getByText('Continuamos de onde você parou.')).toBeVisible();
   await expect(motivacao(page)).toHaveValue(exemplo.respostas.motivacao);
   const rascunho = await lerRascunho(page);
-  expect(rascunho).toMatchObject({ versao: 'ed8-v2', migrar: 'ed8' });
+  expect(rascunho).toMatchObject({ versao: 'ed9-v2', migrar: 'ed9' });
   expect(rascunho.dados.email).toBe(exemplo.email);
   expect(rascunho.dados.respostas.genero).toEqual({ valor: 'Feminino', outro: '' });
 });
@@ -423,12 +423,12 @@ test('409 → busca falha → recarga ainda na v1 (CDN) guarda o marcador até a
   await recarregarPeloBotao(page);
   await expect(page.getByText('Continuamos de onde você parou.')).toBeVisible();
   await motivacao(page).fill('Outra motivação');
-  await expect.poll(() => lerRascunho(page)).toMatchObject({ versao: 'ed8-v1', migrar: 'ed8', dados: { respostas: { motivacao: 'Outra motivação' } } });
+  await expect.poll(() => lerRascunho(page)).toMatchObject({ versao: 'ed9-v1', migrar: 'ed9', dados: { respostas: { motivacao: 'Outra motivação' } } });
   await page.reload();
   await expect(page.getByText('Continuamos de onde você parou.')).toBeVisible();
   await expect(motivacao(page)).toHaveValue('Outra motivação');
   const rascunho = await lerRascunho(page);
-  expect(rascunho).toMatchObject({ versao: 'ed8-v2', migrar: 'ed8' });
+  expect(rascunho).toMatchObject({ versao: 'ed9-v2', migrar: 'ed9' });
   expect(rascunho.dados.email).toBe(exemplo.email);
 });
 
@@ -437,12 +437,12 @@ test('409 → busca falha → recarga ainda na v1 (CDN) guarda o marcador até a
 // uma edição para outra.
 test('rascunho marcado de outra edição é descartado', async ({ page }) => {
   await prepararRotas(page, { respostasEnvio: [ERRO_409] });
-  await cardapioEmSequencia(page, [formulario, V2, ED9]);
+  await cardapioEmSequencia(page, [formulario, V2, ED10]);
   await page.goto(URL_TESTE);
   await preencherTudo(page, exemplo);
   await confirmar(page);
   await expect(page.getByText('O formulário foi atualizado. Confira as respostas e envie de novo.')).toBeVisible();
-  await page.reload(); // o servidor já está na ed9
+  await page.reload(); // o servidor já está na ed10
   await expect(page.getByText('Etapa 1 de 3')).toBeVisible();
   await expect(page.getByText('Continuamos de onde você parou.')).toHaveCount(0);
   await expect(campoEmail(page)).toHaveValue('');
@@ -454,11 +454,11 @@ test('rascunho marcado de outra edição é descartado', async ({ page }) => {
 // edição é descartado mesmo sem marcador e com a mesma versão.
 test('rascunho de outra edição com a mesma versão de formulário é descartado', async ({ page }) => {
   await prepararRotas(page);
-  await cardapioEmSequencia(page, [formulario, { ...formulario, edicao: 'ed9' }]);
+  await cardapioEmSequencia(page, [formulario, { ...formulario, edicao: 'ed10' }]);
   await page.goto(URL_TESTE);
   await page.getByLabel('Nome completo').fill('Ana Souza');
-  await expect.poll(() => lerRascunho(page)).toMatchObject({ versao: 'ed8-v1', dados: { nome: 'Ana Souza' } });
-  await page.reload(); // ed9 com a versão de formulário "ed8-v1"
+  await expect.poll(() => lerRascunho(page)).toMatchObject({ versao: 'ed9-v1', dados: { nome: 'Ana Souza' } });
+  await page.reload(); // ed10 com a versão de formulário "ed9-v1"
   await expect(page.getByText('Etapa 1 de 3')).toBeVisible();
   await expect(page.getByText('Continuamos de onde você parou.')).toHaveCount(0);
   await expect(page.getByLabel('Nome completo')).toHaveValue('');
@@ -468,7 +468,7 @@ test('rascunho de outra edição com a mesma versão de formulário é descartad
 // é mesclado nela — cai no aviso de recarregar, e a recarga descarta o rascunho.
 test('409 com o servidor já em outra edição não leva as respostas para lá', async ({ page }) => {
   const enviados = await prepararRotas(page, { respostasEnvio: [ERRO_409] });
-  await cardapioEmSequencia(page, [formulario, ED9, ED9]);
+  await cardapioEmSequencia(page, [formulario, ED10, ED10]);
   await page.goto(URL_TESTE);
   await preencherTudo(page, exemplo);
   await confirmar(page);
@@ -498,7 +498,7 @@ test('409 recuperado para outra versão pede a autorização de novo', async ({ 
   await confirmar(page);
   await expect(page.getByRole('heading', { name: /Credenciamento confirmado/ })).toBeVisible();
   expect(enviados).toHaveLength(2);
-  expect(enviados[1]).toMatchObject({ versao: 'ed8-v2', consentimento: true });
+  expect(enviados[1]).toMatchObject({ versao: 'ed9-v2', consentimento: true });
 });
 
 test('rascunho migrado de outra versão volta com a autorização desmarcada', async ({ page }) => {
@@ -511,7 +511,7 @@ test('rascunho migrado de outra versão volta com a autorização desmarcada', a
   await expect(page.getByText('Continuamos de onde você parou.')).toBeVisible();
   await expect(page.getByText('Etapa 3 de 3')).toBeVisible();
   await expect(autorizacao(page)).not.toBeChecked();
-  expect(await lerRascunho(page)).toMatchObject({ versao: 'ed8-v2', dados: { consentimento: false } });
+  expect(await lerRascunho(page)).toMatchObject({ versao: 'ed9-v2', dados: { consentimento: false } });
 });
 
 // N-2: rascunho migrado abre na primeira etapa que ficou com erro quando uma
@@ -558,7 +558,7 @@ test('"Começar do zero" tira o marcador: recarga em outra versão descarta o ra
   page.once('dialog', (d) => d.accept());
   await page.getByRole('button', { name: 'Começar do zero' }).click();
   await page.getByLabel('Nome completo').fill('Bia Lima');
-  await expect.poll(() => lerRascunho(page)).toMatchObject({ versao: 'ed8-v1', dados: { nome: 'Bia Lima' } });
+  await expect.poll(() => lerRascunho(page)).toMatchObject({ versao: 'ed9-v1', dados: { nome: 'Bia Lima' } });
   expect(await lerRascunho(page)).not.toHaveProperty('migrar');
   await page.reload(); // já na v2
   await expect(page.getByText('Etapa 1 de 3')).toBeVisible();
@@ -759,7 +759,7 @@ test('410 no envio mostra encerrado', async ({ page }) => {
   await page.goto(URL_TESTE);
   await preencherTudo(page, exemplo);
   await confirmar(page);
-  await expect(page.getByRole('heading', { name: 'O credenciamento da 8ª edição foi encerrado.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'O credenciamento da 9ª edição foi encerrado.' })).toBeVisible();
   await expect(page.locator('#titulo-encerrado')).toBeFocused(); // M-3
 });
 

@@ -66,7 +66,7 @@ test('tela de sucesso sem o e-mail enviado ("Copiar meu link")', async ({ page }
 test('credenciamento encerrado ao abrir a página', async ({ page }) => {
   await prepararRotas(page, { formularioResposta: { ...formulario, aberto: false } });
   await page.goto(URL_TESTE);
-  await expect(page.getByRole('heading', { name: 'O credenciamento da 8ª edição foi encerrado.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'O credenciamento da 9ª edição foi encerrado.' })).toBeVisible();
   await semViolacoesGraves(page);
 });
 
@@ -75,7 +75,7 @@ test('credenciamento encerrado depois de um 410 no envio', async ({ page }) => {
   await page.goto(URL_TESTE);
   await preencherTudo(page, exemplo);
   await page.getByRole('button', { name: 'Confirmar meu credenciamento' }).click();
-  await expect(page.getByRole('heading', { name: 'O credenciamento da 8ª edição foi encerrado.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'O credenciamento da 9ª edição foi encerrado.' })).toBeVisible();
   await semViolacoesGraves(page);
 });
 

@@ -202,8 +202,8 @@ function respostasDeTela(respostas) {
 
 function rascunhoDaPaginaAnterior({ etapa = 4, consentimento = true, dados = {} } = {}) {
   return {
-    edicao: 'ed8',
-    versao: 'ed8-v1',
+    edicao: 'ed9',
+    versao: 'ed9-v1',
     etapa,
     inicio: Date.now() - 300_000,
     dados: {

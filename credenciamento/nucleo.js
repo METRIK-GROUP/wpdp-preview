@@ -11,7 +11,7 @@
   'use strict';
 
   var PRODUCAO = 'https://dashboard.rodrigorosar.com.br';
-  var CHAVE_RASCUNHO = 'wpdp-credenciamento-ed8-rascunho';
+  var CHAVE_RASCUNHO = 'wpdp-credenciamento-ed9-rascunho';
   var OUTRO = '__outro__';
   var DOMINIOS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com.br', 'yahoo.com', 'icloud.com', 'live.com', 'uol.com.br', 'bol.com.br', 'terra.com.br'];
   var CHAVES_CANAL = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];

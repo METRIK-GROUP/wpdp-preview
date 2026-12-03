@@ -13,7 +13,7 @@ test.describe('carga do formulário', () => {
   test('formulário encerrado', async ({ page }) => {
     await prepararRotas(page, { formularioResposta: { ...formulario, aberto: false } });
     await page.goto(URL_TESTE);
-    await expect(page.getByRole('heading', { name: 'O credenciamento da 8ª edição foi encerrado.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'O credenciamento da 9ª edição foi encerrado.' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'rodrigorosar.com.br/suporte' })).toBeVisible();
     await expect(page.locator('#titulo-encerrado')).toBeFocused(); // M-3
   });

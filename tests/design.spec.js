@@ -60,7 +60,7 @@ test.describe('leitura e toque', () => {
     await expect(sugestao).toBeVisible();
     expect((await sugestao.boundingBox()).height).toBeGreaterThanOrEqual(48);
     await page.getByLabel('Nome completo').fill('Ana Souza');
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed8-rascunho'))).not.toBeNull();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('wpdp-credenciamento-ed9-rascunho'))).not.toBeNull();
     await page.reload();
     const comecar = page.getByRole('button', { name: 'Começar do zero' });
     await expect(comecar).toBeVisible();
