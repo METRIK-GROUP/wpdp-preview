@@ -62,11 +62,12 @@ test('páginas não têm o marcador de grupo pendente sem aviso', async ({ reque
   }
 });
 
-// Liberar quando o Rodrigo criar o grupo da Ed.9 (trocar GRUPO_ED9 nas duas páginas).
-test.fixme('confirmação leva ao grupo de WhatsApp da Ed.9', async ({ request }) => {
+const GRUPO_ED9 = 'https://chat.whatsapp.com/LPAE67vHNvF3yVI8mwU6Mt';
+
+test('confirmação leva ao grupo de WhatsApp da Ed.9', async ({ request }) => {
   for (const caminho of ['/confirmado/', '/confirmado-aulas/']) {
     const html = await (await request.get(caminho)).text();
     expect(html).not.toContain(GRUPO_PENDENTE);
-    expect(html).toMatch(/https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,}/);
+    expect(html).toContain(`href="${GRUPO_ED9}"`);
   }
 });
