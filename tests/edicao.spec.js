@@ -1,9 +1,11 @@
-// Ed.9 (16 e 17/01/2027): datas, edição e grupo em todas as páginas da edição.
+// Ed.9 (23 e 24/01/2027; adiada de 16 e 17/01): datas, edição e grupo em todas as páginas da edição.
 import { expect, test } from '@playwright/test';
 
 const MARCAS_ED8 = [
   /2026-10-17/, /2026-10-18/, /outubro/i, /\b17 e 18\b/, /wpdp08/i, /\bed8\b/i, /\bEd\. ?8(?!\d)/,
   /\b8ª edição/i, /IGTAhvFF5wAHjnnAu2fw3l/,
+  // data antiga da Ed.9, antes do adiamento para 23 e 24/01
+  /\b16 e 17\b/, /2027-01-1[67]T/, /\b1[67]\/01\b/,
 ];
 const PAGINAS = ['/', '/confirmado/', '/confirmado-aulas/', '/credenciamento/', '/llms.txt'];
 const GRUPO_PENDENTE = 'A_DEFINIR_GRUPO_ED9';
@@ -20,25 +22,25 @@ for (const caminho of PAGINAS) {
   });
 }
 
-test('JSON-LD do curso aponta para a 9ª edição, 16 e 17/01/2027', async ({ request }) => {
+test('JSON-LD do curso aponta para a 9ª edição, 23 e 24/01/2027', async ({ request }) => {
   const html = await (await request.get('/')).text();
   const blocos = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const curso = blocos.find((b) => b['@type'] === 'Course');
   expect(curso.hasCourseInstance.name).toBe('Workshop PDP + IA · 9ª edição');
-  expect(curso.hasCourseInstance.startDate).toBe('2027-01-16T09:00:00-03:00');
-  expect(curso.hasCourseInstance.endDate).toBe('2027-01-17T17:00:00-03:00');
+  expect(curso.hasCourseInstance.startDate).toBe('2027-01-23T09:00:00-03:00');
+  expect(curso.hasCourseInstance.endDate).toBe('2027-01-24T17:00:00-03:00');
 });
 
-test('selo da home mostra 16 e 17 de janeiro', async ({ request }) => {
+test('selo da home mostra 23 e 24 de janeiro', async ({ request }) => {
   const html = await (await request.get('/')).text();
-  expect(html).toContain('16 e 17 de janeiro');
+  expect(html).toContain('23 e 24 de janeiro');
 });
 
 const FAIXA = [
-  { quando: '2027-01-10T12:00:00-03:00', visivel: false, texto: null },
-  { quando: '2027-01-13T12:00:00-03:00', visivel: true, texto: /últimos dias/i },
-  { quando: '2027-01-15T12:00:00-03:00', visivel: true, texto: /encerram hoje/i },
-  { quando: '2027-01-16T00:01:00-03:00', visivel: false, texto: null },
+  { quando: '2027-01-17T12:00:00-03:00', visivel: false, texto: null },
+  { quando: '2027-01-20T12:00:00-03:00', visivel: true, texto: /últimos dias/i },
+  { quando: '2027-01-22T12:00:00-03:00', visivel: true, texto: /encerram hoje/i },
+  { quando: '2027-01-23T00:01:00-03:00', visivel: false, texto: null },
 ];
 
 for (const { quando, visivel, texto } of FAIXA) {
