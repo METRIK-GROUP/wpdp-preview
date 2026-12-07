@@ -80,3 +80,17 @@ test('botões de compra no Lote Promo e barra de ingressos em 80%', async ({ req
   expect(html).not.toMatch(/Lote \d/);
   expect(html).toMatch(/<div style="width:80%;height:100%;border-radius:999px;background:linear-gradient\(90deg,#991B1B,#EF4444\)">/);
 });
+
+test('prova social: 2.170 avaliações, média 4.9 das 8 edições (NPS da Ed.8 incluído)', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  expect(html).toContain('4.9 · 2.170 avaliações');
+  expect(html).toContain('data-count-to="2170"');
+  expect(html).toContain('Média das 8 edições');
+  expect(html).not.toMatch(/1\.?977/);
+});
+
+test('prova social: +3.092 depoimentos (224 da Ed.8 incluídos)', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  expect(html).toContain('+<span data-count-to="3092">0</span>');
+  expect(html).not.toContain('data-count-to="2868"');
+});
