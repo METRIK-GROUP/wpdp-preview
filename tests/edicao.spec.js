@@ -73,3 +73,10 @@ test('confirmação leva ao grupo de WhatsApp da Ed.9', async ({ request }) => {
     expect(html).toContain(`href="${GRUPO_ED9}"`);
   }
 });
+
+test('botões de compra no Lote Promo e barra de ingressos em 80%', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  expect(html.match(/Garantir ingresso · Lote Promo/g) ?? []).toHaveLength(3);
+  expect(html).not.toMatch(/Lote \d/);
+  expect(html).toMatch(/<div style="width:80%;height:100%;border-radius:999px;background:linear-gradient\(90deg,#991B1B,#EF4444\)">/);
+});
