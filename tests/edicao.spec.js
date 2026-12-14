@@ -1,9 +1,11 @@
-// Ed.9 (16 e 17/01/2027): datas, edição e grupo em todas as páginas da edição.
+// Ed.9 (16 e 17/01/2027; antecipada de volta em 14/12, depois de ter ido para 23 e 24/01): datas, edição e grupo em todas as páginas da edição.
 import { expect, test } from '@playwright/test';
 
 const MARCAS_ED8 = [
   /2026-10-17/, /2026-10-18/, /outubro/i, /\b17 e 18\b/, /wpdp08/i, /\bed8\b/i, /\bEd\. ?8(?!\d)/,
   /\b8ª edição/i, /IGTAhvFF5wAHjnnAu2fw3l/,
+  // data do adiamento (23 e 24/01), desfeito em 14/12
+  /\b23 e 24\b/, /2027-01-2[34]T/, /\b2[34]\/01\b/,
 ];
 const PAGINAS = ['/', '/confirmado/', '/confirmado-aulas/', '/credenciamento/', '/llms.txt'];
 const GRUPO_PENDENTE = 'A_DEFINIR_GRUPO_ED9';
